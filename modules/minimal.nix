@@ -35,6 +35,9 @@
     services.playerctld.enable = true;
     services.gvfs.enable = true;
 
+    mySystem.enable = true;
+    myDev.enable = true;
+
     qt = {
       enable = true;
       platformTheme = "qt5ct";

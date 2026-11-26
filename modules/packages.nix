@@ -3,6 +3,8 @@
 with lib; {
   options = with types; {
     myGraphical.enable = mkEnableOption "myGraphical";
+    mySystem.enable = mkEnableOption "mySystem";
+    myDev.enable = mkEnableOption "myDev";
     myPackages = mkOption {
       type = listOf package;
       description = "List of my packages";
@@ -83,15 +85,8 @@ with lib; {
         ghostscript
         gcc
         pkgsi686Linux.gcc
-        glibc
-        glibc.dev
-        pkgsi686Linux.glibc
-        pkgsi686Linux.glibc.dev
-        gcc_multi
-        glibc_multi
         clang
         cmake
-        libvterm
         gnumake
         ninja
         meson # apparently this is nice?
@@ -116,8 +111,6 @@ with lib; {
         nix-output-monitor
         cachix
         devenv
-        # libraries
-        openssl
         # More utilities
         pandoc
         marp-cli
@@ -129,9 +122,7 @@ with lib; {
         qemu
         quickemu
         spice
-        spice-gtk
         gnupg
-        pcsclite
         qrencode
         # vagrant
         gocryptfs
@@ -158,15 +149,11 @@ with lib; {
         aspellDicts.en
         perl
         yubikey-manager
-        yubioath-flutter
         nvimpager
         httpie
-        insomnia
         appimage-run
         claude-code
-        antigravity-ide
         github-copilot-cli
-        zoom-us
         codex
         # azure-cli
         playwright-mcp
@@ -174,39 +161,57 @@ with lib; {
         # Security tools
         dig
         tcpdump
-        wireshark
         nikto
         aflplusplus
         # IDA Free (Classroom) lives in ./ida.nix
-        # System utilities
-        mprime
+      ];
+
+    })
+    (mkIf config.myDev.enable {
+      myPackages = with pkgs-unstable; [
+        # libc / multilib toolchain
+        glibc
+        glibc.dev
+        pkgsi686Linux.glibc
+        pkgsi686Linux.glibc.dev
+        gcc_multi
+        glibc_multi
+        # Libraries
+        openssl
+        icu
+        libvterm
+      ];
+    })
+    (mkIf config.mySystem.enable {
+      myPackages = with pkgs-unstable; [
+        # Hardware / sensors
         lm_sensors
-        resources
-        brightnessctl
-        geekbench
         # TODO sensors -j into a grapher
-        cpu-x
-        debootstrap
         linuxPackages.cpupower
+        acpi
+        brightnessctl
+        dmidecode
+        sysfsutils
+        pciutils
+        usbutils
+        ethtool
         nvme-cli
         smartmontools
-        pciutils
+        # GPU diagnostics (need the host's drivers)
         libva-utils
         mesa-demos
-        usbutils
-        speedtest-cli
-        acpi
-        sysfsutils
-        dmidecode
+        # Filesystems
         ntfs3g
         btrfs-progs
         dosfstools
+        debootstrap
+        # Smartcard client lib, pairs with services.pcscd
+        pcsclite
+        # Benchmarks / portable utilities
+        mprime
+        geekbench
+        speedtest-cli
         qmk
-        ethtool
-        wootility
-        osu-lazer-bin
-        # Libraries
-        icu
       ];
 
       myDocker.enable = mkDefault true;
@@ -295,6 +300,17 @@ with lib; {
         gajim
         thunderbird
         figma-linux
+        # Moved from the CLI list
+        zoom-us
+        antigravity-ide
+        insomnia
+        yubioath-flutter
+        wireshark # pairs with programs.wireshark below
+        spice-gtk # spicy viewer for quickemu
+        resources
+        cpu-x
+        wootility
+        osu-lazer-bin
         # penpot-desktop
         # Things to try later
         # reaper
