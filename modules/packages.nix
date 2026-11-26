@@ -325,7 +325,6 @@ with lib; {
         # ];
       };
     
-      services.psd.enable = true;
       services.transmission = {
         enable = true;
         package = pkgs-unstable.transmission_4;
